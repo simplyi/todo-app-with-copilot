@@ -17,7 +17,6 @@ import java.time.LocalDate;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -42,7 +41,6 @@ class TodoControllerTest {
         when(todoService.createTodo("john@example.com", request)).thenReturn(response);
 
         mockMvc.perform(post("/todos")
-                        .with(user("john@example.com"))
                         .principal(() -> "john@example.com")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -61,7 +59,6 @@ class TodoControllerTest {
                 .thenReturn(response);
 
         mockMvc.perform(put("/todos/1")
-                        .with(user("john@example.com"))
                         .principal(() -> "john@example.com")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -77,7 +74,6 @@ class TodoControllerTest {
         doNothing().when(todoService).deleteTodo("john@example.com", 1L);
 
         mockMvc.perform(delete("/todos/1")
-                        .with(user("john@example.com"))
                         .principal(() -> "john@example.com"))
                 .andExpect(status().isNoContent());
 
